@@ -1,0 +1,40 @@
+# Verifikasi sintaks terhadap dokumentasi Pages CMS (pagescms.org) setelah repo terhubung.
+media:
+  input: public/img
+  output: /img
+content:
+  - name: catatan
+    label: Catatan
+    type: collection
+    path: src/content/catatan
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, tags, lang]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Judul, type: string, required: true }
+      - { name: date, label: Tanggal, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: tags, label: Tag, type: string, list: true, required: true }
+      - name: lang
+        label: Bahasa
+        type: select
+        required: true
+        default: id
+        options:
+          values: [id, en, ar, de]
+      - { name: body, label: Isi, type: rich-text, required: true }
+      - { name: tldr, label: Intinya (opsional), type: text }
+      - { name: updatedDate, label: Tanggal diperbarui, type: date, options: { format: yyyy-MM-dd } }
+      - name: sources
+        label: Sumber
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: url, label: URL, type: string }
+      - { name: draft, label: Draft, type: boolean, default: false }

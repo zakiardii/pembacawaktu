@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Cari">
+  <h1 class="mb-6 text-2xl font-bold">Cari</h1>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <div id="search"></div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', function () {
+      new PagefindUI({ element: '#search', showImages: false, translations: { placeholder: 'Cari tulisan' } });
+    });
+  </script>
+  <noscript><p class="text-muted">Pencarian membutuhkan JavaScript.</p></noscript>
+</Base>

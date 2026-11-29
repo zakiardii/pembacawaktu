@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { getPosts, fmtDate, type Post } from '../lib/posts';
+const years = new Map<number, Map<number, Post[]>>();
+for (const p of await getPosts()) {
+  const y = p.data.date.getUTCFullYear(), m = p.data.date.getUTCMonth();
+  const months = years.get(y) ?? new Map<number, Post[]>();
+  months.set(m, [...(months.get(m) ?? []), p]);
+  years.set(y, months);
+}
+const monthName = (y: number, m: number) => new Intl.DateTimeFormat('id-ID', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m, 1)));
+---
+<Base title="Arsip">
+  <h1 class="mb-8 text-2xl font-bold">Arsip</h1>
+  {years.size === 0 && <p class="text-muted">Belum ada tulisan.</p>}
+  {[...years].map(([y, months]) => (
+    <section class="mb-10">
+      <h2 class="text-xl font-semibold">{y}</h2>
+      {[...months].map(([m, posts]) => (
+        <div class="mt-4">
+          <h3 class="text-sm font-medium text-muted">{monthName(y, m)}</h3>
+          <ul class="mt-1">
+            {posts.map((p) => <li class="flex gap-4 py-1"><time class="w-24 shrink-0 text-sm text-muted" datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time><a href={`/${p.id}/`} class="hover:text-accent">{p.data.title}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </section>
+  ))}
+</Base>

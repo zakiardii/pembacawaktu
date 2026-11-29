@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, groupByTag } from '../../lib/posts';
+const tags = [...groupByTag(await getPosts())].sort((a, b) => a[0].localeCompare(b[0]));
+---
+<Base title="Tag">
+  <h1 class="mb-6 text-2xl font-bold">Tag</h1>
+  <ul class="flex flex-wrap gap-x-5 gap-y-2">
+    {tags.map(([slug, t]) => <li><a href={`/tags/${slug}/`} class="hover:text-accent">{t.name} <span class="text-sm text-muted">{t.posts.length}</span></a></li>)}
+  </ul>
+</Base>

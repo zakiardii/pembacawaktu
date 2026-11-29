@@ -1,0 +1,13 @@
+---
+import { fmtDate, tagName, tagSlug } from '../lib/posts';
+const { post } = Astro.props;
+const d = post.data;
+---
+<li class="border-b border-line py-5">
+  <h2 class="text-lg font-semibold leading-snug"><a href={`/${post.id}/`} class="hover:text-accent">{d.title}</a></h2>
+  <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+    <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time>
+    {d.tags.map((t: string) => <a href={`/tags/${tagSlug(t)}/`} class="hover:text-accent">{tagName(t)}</a>)}
+    <span class="rounded-sm border border-line px-1.5 text-xs">{d.lang.toUpperCase()}</span>
+  </div>
+</li>

@@ -1,0 +1,17 @@
+---
+import PostRow from './PostRow.astro';
+import { PAGE_SIZE } from '../config/site';
+const { posts, page = 1, paginate = false } = Astro.props;
+const totalPages = paginate ? Math.max(1, Math.ceil(posts.length / PAGE_SIZE)) : 1;
+const items = paginate ? posts.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE) : posts;
+const href = (n: number) => (n === 1 ? '/' : `/halaman/${n}/`);
+---
+{items.length === 0
+  ? <p class="text-muted">Belum ada tulisan.</p>
+  : <ul class="border-t border-line">{items.map((p: any) => <PostRow post={p} />)}</ul>}
+{totalPages > 1 && (
+  <nav aria-label="Halaman" class="flex justify-between pt-8 text-sm">
+    {page > 1 ? <a href={href(page - 1)} class="hover:text-accent">Lebih baru</a> : <span />}
+    {page < totalPages ? <a href={href(page + 1)} class="hover:text-accent">Lebih lama</a> : <span />}
+  </nav>
+)}

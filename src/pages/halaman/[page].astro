@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import Feed from '../../components/Feed.astro';
+import { getPosts } from '../../lib/posts';
+import { PAGE_SIZE } from '../../config/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const total = Math.ceil(posts.length / PAGE_SIZE);
+  return Array.from({ length: Math.max(0, total - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+const page = Number(Astro.params.page);
+const posts = await getPosts();
+---
+<Base title={`Halaman ${page}`}><Feed posts={posts} page={page} paginate /></Base>

@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
+
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --color-ink: #1a1a1a;
+  --color-muted: #6b7280;
+  --color-line: #eaeaea;
+  --color-accent: #1f7a4d;
+  --color-wash: #f3f8f5;
+}
+
+.prose {
+  --tw-prose-body: #1a1a1a;
+  --tw-prose-headings: #1a1a1a;
+  --tw-prose-links: #1f7a4d;
+  --tw-prose-quotes: #1a1a1a;
+  --tw-prose-quote-borders: #1f7a4d;
+  --tw-prose-code: #1a1a1a;
+}
+.prose :where(h1, h2, h3, h4):not(:where(.not-prose *)) { font-family: var(--font-sans); }
+.prose :where(img):not(:where(.not-prose *)) { margin-inline: auto; }
+a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }

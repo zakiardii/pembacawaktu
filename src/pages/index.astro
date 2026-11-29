@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import Feed from '../components/Feed.astro';
+import { getPosts } from '../lib/posts';
+const posts = await getPosts();
+---
+<Base><Feed posts={posts} page={1} paginate /></Base>

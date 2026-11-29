@@ -1,0 +1,49 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPosts, tagName, tagSlug, readingTime, excerpt, fmtDate } from '../lib/posts';
+import { FINANCE_TAGS } from '../config/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({ params: { slug: post.id }, props: { post, older: posts[i + 1], newer: posts[i - 1] } }));
+}
+const { post, older, newer } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const isFinance = d.tags.some((t: string) => FINANCE_TAGS.includes(tagName(t)));
+---
+<Base title={d.title} description={d.tldr ?? excerpt(post.body)} type="article" lang={d.lang}>
+  <article data-pagefind-body>
+    <h1 class="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{d.title}</h1>
+    <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+      <time datetime={d.date.toISOString()}>{fmtDate(d.date, 'long')}</time>
+      {d.updatedDate && <span>Diperbarui <time datetime={d.updatedDate.toISOString()}>{fmtDate(d.updatedDate, 'long')}</time></span>}
+      <span>{readingTime(post.body)} menit baca</span>
+      <span class="rounded-sm border border-line px-1.5 text-xs">{d.lang.toUpperCase()}</span>
+    </div>
+    <div class="mt-2 flex flex-wrap gap-x-3 text-sm">
+      {d.tags.map((t: string) => <a href={`/tags/${tagSlug(t)}/`} class="text-accent hover:underline">{tagName(t)}</a>)}
+    </div>
+    {d.tldr && (
+      <aside class="my-8 border-l-4 border-accent bg-wash px-5 py-4">
+        <p class="text-sm font-semibold text-accent">Intinya</p>
+        <p class="mt-1 font-serif text-lg leading-relaxed">{d.tldr}</p>
+      </aside>
+    )}
+    <div class="prose prose-lg mt-8 max-w-none font-serif prose-headings:font-sans"><Content /></div>
+    {d.sources && d.sources.length > 0 && (
+      <section class="mt-10 border-t border-line pt-6">
+        <h2 class="text-base font-semibold">Sumber</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
+          {d.sources.map((s: { label: string; url: string }) => <li><a href={s.url} class="text-accent hover:underline" rel="noopener">{s.label}</a></li>)}
+        </ul>
+      </section>
+    )}
+    {isFinance && <p class="mt-8 text-sm text-muted">Ini catatan belajar, bukan saran finansial.</p>}
+  </article>
+  <nav aria-label="Tulisan lain" class="mt-12 grid gap-4 border-t border-line pt-6 text-sm sm:grid-cols-2">
+    {older ? <a href={`/${older.id}/`} class="hover:text-accent"><span class="block text-muted">Sebelumnya</span>{older.data.title}</a> : <span />}
+    {newer ? <a href={`/${newer.id}/`} class="hover:text-accent sm:text-right"><span class="block text-muted">Berikutnya</span>{newer.data.title}</a> : <span />}
+  </nav>
+</Base>
