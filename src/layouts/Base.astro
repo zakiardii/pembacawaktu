@@ -28,9 +28,9 @@ const nav = [['Tag', '/tags/'], ['Arsip', '/arsip/'], ['Tentang', '/tentang/'], 
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body class="bg-white font-sans text-ink antialiased">
-    <header class="mx-auto flex w-full max-w-2xl items-baseline justify-between px-5 pt-8">
+    <header class="mx-auto flex w-full max-w-2xl flex-col gap-3 px-5 pt-8 sm:flex-row sm:item-baseline sm:justify-between">
       <a href="/" class="text-lg font-bold tracking-tight">{SITE.name}</a>
-      <nav aria-label="Utama" class="flex gap-5 text-sm text-muted">
+      <nav aria-label="Utama" class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
         {nav.map(([label, href]) => <a href={href} class="hover:text-accent">{label}</a>)}
       </nav>
     </header>
