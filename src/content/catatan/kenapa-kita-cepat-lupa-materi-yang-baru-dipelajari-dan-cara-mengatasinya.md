@@ -10,7 +10,8 @@ tldr: >
   memori jangka panjang.
 updatedDate: 2026-12-01
 sources:
-  - url: http://www.youtube.com/watch?v=lOKUQc8jtzE
+  - label: YouTube MALAKA - Kenapa Kamu Lupa 80% Materi dalam 1 Minggu
+    url: http://www.youtube.com/watch?v=lOKUQc8jtzE
 draft: false
 ---
 Pernah merasa sudah menghafal mati-matian suatu materi menjelang ujian—bahkan mampu menjelaskannya dengan lancar ke teman—tetapi beberapa minggu kemudian semuanya menguap begitu saja?
